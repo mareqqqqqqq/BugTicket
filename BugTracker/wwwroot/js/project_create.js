@@ -418,11 +418,31 @@ function handleError(error) {
   );
 }
 
+//фикс ошибки что не создаётся проект на не защищённом подключении чтобы проект работал не только на локалке и HTTPS
+function createUuid() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+
+  const hex = Array.from(bytes, (byte) =>
+    byte.toString(16).padStart(2, "0"),
+  ).join("");
+
+  return [
+    hex.slice(0, 8),
+    hex.slice(8, 12),
+    hex.slice(12, 16),
+    hex.slice(16, 20),
+    hex.slice(20),
+  ].join("-");
+}
+
 //создает проект
 async function createProject() {
   if (!pending) {
     pending = {
-      key: crypto.randomUUID(),
+      key: createUuid(),
       body: {
         name: projectNameInput.value.trim(),
         repositoryUrl: repositoryInput.value.trim(),
