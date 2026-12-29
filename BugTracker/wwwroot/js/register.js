@@ -186,7 +186,7 @@ form.addEventListener("submit", async function (event) {
       return;
     }
 
-    if (response.status === 409) {
+    if (response.status === 409 || response.status === 401) {
       showEmailTaken();
     } else if (response.status === 400 || response.status === 422) {
       showFormError(BAD_DATA_TEXT);
