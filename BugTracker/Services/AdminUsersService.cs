@@ -39,7 +39,7 @@ namespace BugTracker.Services
 
         public async Task<TesterCredentialsResponse> CreateAsync(CreateTesterRequest request)
         {
-            var email = request.Email.Trim();
+            var email = request.Email.Trim().ToLowerInvariant();
             var user = await _db.Users.Include(user => user.Roles)
                 .SingleOrDefaultAsync(user => user.Email == email);
             var roleAdded = user != null;
