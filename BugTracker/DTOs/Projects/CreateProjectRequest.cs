@@ -16,7 +16,8 @@ namespace BugTracker.DTOs.Projects
         {
             if (!Uri.TryCreate(RepositoryUrl, UriKind.Absolute, out var uri)
                 || (uri.Scheme != Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttp)
-                || (uri.Host != "github.com" && uri.Host != "gitlab.com"))
+                || (uri.Host != "github.com" && uri.Host != "gitlab.com")
+                || (uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries).Length < 2))
             {
                 yield return new ValidationResult("Enter a GitHub or GitLab URL.", new[] { nameof(RepositoryUrl) });
             }

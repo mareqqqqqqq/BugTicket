@@ -25,7 +25,7 @@ namespace BugTracker.Data
                 return;
             }
 
-            var email = _options.Email.Trim();
+            var email = _options.Email.Trim().ToLowerInvariant();
             var user = await _db.Users
                 .Include(user => user.Roles)
                 .SingleOrDefaultAsync(user => user.Email == email); 

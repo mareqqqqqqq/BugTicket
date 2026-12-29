@@ -236,7 +236,7 @@ function isValidRepository(value) {
 
     return (
       (url.protocol === "http:" || url.protocol === "https:") &&
-      (url.hostname === "github.com" || url.hostname === "gitlab.com")
+      (url.hostname === "github.com" || url.hostname === "gitlab.com") && url.pathname.split("/").filter(Boolean).length >= 2
     );
   } catch {
     return false;

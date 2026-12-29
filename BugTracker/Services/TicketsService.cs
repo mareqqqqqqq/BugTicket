@@ -641,7 +641,9 @@ namespace BugTracker.Services
                 changes.Add($"Deadline: {ticket.Deadline?.ToString("O") ?? "none"} -> {deadline?.ToString("O") ?? "none"}.");
                 ticket.Deadline = deadline;
             }
-            if (ticket.AssigneeId != request.AssigneeId)
+
+            var keepAssignee = request.AssigneeId == null && ticket.BugStatus != BugStatus.NotFixed;
+            if (!keepAssignee && ticket.AssigneeId != request.AssigneeId)
             {
                 changes.Add($"Assignee ID: {ticket.AssigneeId?.ToString() ?? "none"} -> {request.AssigneeId?.ToString() ?? "none"}.");
                 ticket.AssigneeId = request.AssigneeId;

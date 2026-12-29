@@ -23,7 +23,7 @@ namespace BugTracker.Services
 
         public async Task<UserResponse> RegisterAsync(RegisterRequest request)
         {
-            var email = request.Email.Trim();
+            var email = request.Email.Trim().ToLowerInvariant();
             var existing = await _db.Users.Include(user => user.Roles)
                 .SingleOrDefaultAsync(user => user.Email == email);
 
@@ -94,7 +94,7 @@ namespace BugTracker.Services
 
         public async Task<LoginResponse> LoginAsync(LoginRequest request)
         {
-            var email = request.Email.Trim();
+            var email = request.Email.Trim().ToLowerInvariant();
             var user = await _db.Users.AsNoTracking()
                 .Include(user => user.Roles)
                 .SingleOrDefaultAsync(user => user.Email == email);

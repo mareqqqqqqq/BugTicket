@@ -45,6 +45,7 @@
 }
 
 .ticket-header {
+  flex-wrap: wrap;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -53,6 +54,7 @@
 }
 
 .ticket-header__title {
+  flex: 1 1 300px;
   margin: 0;
   color: var(--text-primary);
   font-size: var(--font-size-28);
@@ -62,7 +64,7 @@
 
 .ticket-header__actions {
   display: flex;
-  flex-shrink: 0;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-12);
 }
@@ -121,6 +123,7 @@
 }
 
 .property__value {
+  overflow-wrap: anywhere;
   margin: 0;
   color: var(--text-primary);
   font-size: var(--font-size-14);
