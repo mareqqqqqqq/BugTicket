@@ -483,28 +483,10 @@ changeRoleLink.addEventListener("click", async (event) => {
     localStorage.setItem(TOKEN_KEY, response.token);
     localStorage.setItem(ROLE_KEY, response.role);
 
-    token = response.token;
-
-    if (!initializeIdentity()) {
-      clearSession();
-      throw new Error(
-        "Не удалось прочитать новую сессию. Войдите повторно.",
-      );
-    }
-
-    renderProfile();
-
-    const refreshedProject = await apiRequest(
-      `/api/projects/${projectId}`,
-    );
-
-    project = refreshedProject;
-    tickets = Array.isArray(refreshedProject.tickets)
-      ? refreshedProject.tickets
-      : [];
-
-    renderProject();
-    showMessage("Роль изменена.");
+    window.location.href =
+      response.role === "Tester" 
+        ? "tester_projects.html" 
+        : "dev_projects.html";
   } catch (error) {
     if (error.status === 403 && token) {
       const payload = readJwtPayload(token);
